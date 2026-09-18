@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model cakes {
+  id          Int           @id @default(autoincrement())
+  name        String        @db.VarChar(50)
+  price       Decimal       @db.Decimal
+  description String?
+  image       String?       @db.VarChar(255)
+  order_items order_items[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model order_items {
+  id             Int     @id @default(autoincrement())
+  order_id       Int?
+  cake_id        Int?
+  quantity       Int
+  price_at_order Int
+  cakes          cakes?  @relation(fields: [cake_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  orders         orders? @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model orders {
+  id              Int           @id @default(autoincrement())
+  customer_name   String        @db.VarChar(50)
+  customer_number String        @db.VarChar(20)
+  status          String?       @db.VarChar(50)
+  notes           String?
+  pickup_date     DateTime      @db.Date
+  created_at      DateTime?     @default(now()) @db.Timestamp(6)
+  order_items     order_items[]
+}
+
+/// Admin table
+model admins {
+  id         Int      @id @default(autoincrement())
+  username   String   @unique
+  password   String
+  created_at DateTime @default(now())
+}

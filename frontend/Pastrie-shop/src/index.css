@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Warm bakery neutrals */
+  --color-cream: #fbf8f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3eee3;
+  --color-border: #e4dbc9;
+  --color-espresso: #2b2620;
+  --color-espresso-muted: #6b6155;
+
+  /* Brand accents: caramel gold + sage green (no red/terracotta) */
+  --color-caramel: #a6752e;
+  --color-caramel-dark: #7c5720;
+  --color-caramel-light: #f1e2c8;
+  --color-sage: #4b7a51;
+  --color-sage-dark: #35592e;
+  --color-sage-light: #e1ead9;
+
+  /* Status */
+  --color-error: #b3413a;
+  --color-error-light: #f6e1de;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+}
