@@ -37,6 +37,30 @@ app.use(express.static('public'));
 // });
 
 
+const prisma = require('./prisma');
+const bcrypt = require('bcrypt');
+
+async function seedAdmin() {
+    const adminCount = await prisma.admins.count();
+
+    if (adminCount === 0) {
+        const hashedPassword = await bcrypt.hash(
+            process.env.ADMIN_PASSWORD || 'admin123',
+            10
+        );
+
+        await prisma.admins.create({
+            data: {
+                username: process.env.ADMIN_USERNAME || 'admin',
+                password: hashedPassword,
+            },
+        });
+
+        console.log('Default admin created');
+    }
+};
+
+seedAdmin().catch(console.error);
 
 app.listen(port, () => {
     console.log(`Server is listening on port ${port}`)
